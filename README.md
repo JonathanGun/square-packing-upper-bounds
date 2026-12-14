@@ -1,11 +1,37 @@
-# Upper bounds for s(127), s(204), s(232), s(264) and s(305)
+# Squares in a square: five tighter packings
 
-Exact rational packings of unit squares in a square, filed with [jlevy/squares](https://github.com/jlevy/squares) as a registration request.
-Each one is a public Kaggle packing by Tomáš Kodaj that we improved further.
-They are upper bounds. We make no optimality claim.
-Four of the five are local minima by a numerical check, and none is rigid (see Local minimum check).
+How small can a square be if it has to hold 127 unit squares? Or 204, 232, 264, 305? Nobody knows the exact answers.
+The best known packings are collected in the [jlevy/squares](https://github.com/jlevy/squares) registry ([squaremath.org](https://squaremath.org)).
 
-Reported by JoeGun ([@JonathanGun](https://github.com/JonathanGun)).
+In November 2026 we found packings with a smaller box at these five counts. Each comes with exact rational coordinates
+that two independent checkers verify, and the registry confirmed and registered all five on 2026-11-16 as T-305 to T-309.
+
+**Site:** https://jonathangun.github.io/square-packing-upper-bounds/
+
+## Before and after
+
+Left: the registry's record when we filed (at `31ddae6`). Right: our packing. Both are drawn at the same scale, and the box is the side length s(n).
+Teal squares are tilted, lilac ones are turned by less than 2°, and indigo ones are axis-aligned.
+
+| n | record we replaced | our packing | side |
+|---|---|---|---|
+| **127** | <img src="docs/img/n-127-before.png" width="230"> | <img src="docs/img/n-127-after.png" width="230"> | 11.810878787589<br>→ **11.801753890487**<br>9.1e-3 smaller<br>registered as T-305, replacing T-174<br>[case 127](https://squaremath.org/cases/127.html) |
+| **204** | <img src="docs/img/n-204-before.png" width="230"> | <img src="docs/img/n-204-after.png" width="230"> | 14.804361383652<br>→ **14.802646843107**<br>1.7e-3 smaller<br>registered as T-306, replacing T-268<br>[case 204](https://squaremath.org/cases/204.html) |
+| **232** | <img src="docs/img/n-232-before.png" width="230"> | <img src="docs/img/n-232-after.png" width="230"> | 15.761409644882<br>→ **15.759531627557**<br>1.9e-3 smaller<br>registered as T-307, replacing T-275<br>[case 232](https://squaremath.org/cases/232.html) |
+| **264** | <img src="docs/img/n-264-before.png" width="230"> | <img src="docs/img/n-264-after.png" width="230"> | 16.774735132388<br>→ **16.773807598002**<br>9.3e-4 smaller<br>registered as T-308, replacing T-186<br>[case 264](https://squaremath.org/cases/264.html) |
+| **305** | <img src="docs/img/n-305-before.png" width="230"> | <img src="docs/img/n-305-after.png" width="230"> | 17.950466482138<br>→ **17.945762359659**<br>4.7e-3 smaller<br>registered as T-309, replacing T-174<br>[case 305](https://squaremath.org/cases/305.html) |
+
+Every packing starts from a public Kaggle packing by Tomáš Kodaj. We tightened it with our own fault-line DP (cutting packings along lines
+no square crosses and recombining the pieces) and Evan Daniel's quench. Most of each gain is Kodaj's; see *Lineage and credit*.
+
+**Since then.** Records move on. All five have since been beaten by later registrations; the ones at 232 and 264 credit these packings as their starting point.
+The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
+
+The pictures are drawn by `draw.py` from the witnesses here and the registry's files at `31ddae6`.
+
+# Details of the filing
+
+The rest is the registration request as filed, with its checks.
 
 ## **Claim**
 
@@ -28,6 +54,7 @@ Reported by JoeGun ([@JonathanGun](https://github.com/JonathanGun)).
 | `make-pose.py` | writes a pose file from rows of centre x, centre y and turn in radians |
 | `packing-witness-verify.txt` | output of `packing-witness verify` from jlevy/squares `main` at `31ddae6` |
 | `check.py` | our own exact checker, written apart from the registry's code |
+| `draw.py` | draws the before and after pictures in `docs/img/` |
 | `check-output.txt` | its output |
 | `local-minimum/` | input, log and output of the local minimum check for each count |
 | `LICENSE-evand-square-packing.txt` | Evan Daniel's MIT notice, for his quench code and his `exactsolve.py` |
