@@ -26,10 +26,19 @@ Every layout is Tomáš Kodaj's. We tightened it with our own fault-line DP (cut
 recombining the pieces) and Evan Daniel's quench. Our share of each drop is small: 1e-5 at 127, under 2e-7 at 204 and 232,
 8e-5 at 264, 5e-4 at 305; see *Lineage and credit*.
 
-**Since then.** Records move on. All five have since been beaten by later registrations; the ones at 232 and 264 credit these packings as their starting point.
-The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
+## Who found what
 
-The pictures are drawn by `draw.py` from the witnesses here and the registry's files at `31ddae6`.
+Every layout is Tomáš Kodaj's, from his public Kaggle notebook. We squeezed each a little further and wrote it in exact coordinates. Total drop is the record we replaced minus our filed side; Kodaj's part is that record minus his public side; ours is the rest. The last columns are the registry's record as of 14 December 2026 and how much lower it is than ours.
+
+| n | Record replaced | Our side | Total drop | Kodaj's part | Our part | Our share | Record now | Credited to | Lower than ours by |
+|---|---|---|---|---|---|---|---|---|---|
+| 127 | 11.8108788 | 11.8017539 | 9.12e-3 | 9.11e-3 | 1.17e-5 | 0.13% | 11.8007937 | Joost de Winter (T-330, 20 Nov): our layout, 10 of 127 squares moved | 9.6e-4 |
+| 204 | 14.8043614 | 14.8026468 | 1.71e-3 | 1.71e-3 | 6.4e-8 | 0.004% | 14.8024360 | Sergio Fernández Rubio, improved by de Winter: a different packing | 2.1e-4 |
+| 232 | 15.7614096 | 15.7595316 | 1.88e-3 | 1.88e-3 | 1.0e-7 | 0.006% | 15.7595316 | Kodaj, improved by JoeGun: our packing, rewritten exactly by de Winter | 4.0e-9 |
+| 264 | 16.7747351 | 16.7738076 | 9.28e-4 | 8.44e-4 | 8.39e-5 | 9.0% | 16.7702885 | de Winter (11 Dec): a new layout, 92 of 264 squares moved | 3.5e-3 |
+| 305 | 17.9504665 | 17.9457624 | 4.70e-3 | 4.17e-3 | 5.36e-4 | 11.4% | 17.9457558 | Kodaj, then JoeGun, then de Winter: our layout, regularized | 6.5e-6 |
+
+Özden's 264 (16.7721683, 23 Nov) kept our layout, with 6 squares moved, before de Winter's new one. The current sides at 127, 204 and 305 equal, to 12 places, side-only entries on the Kaggle leaderboard of 16 November, which show no packing. The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
 
 # Details of the filing
 

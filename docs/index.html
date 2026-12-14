@@ -55,6 +55,11 @@
   .chart .p circle:hover { fill: #f47a5a; r: 4; }
   footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); }
   footer a { margin-right: 1rem; }
+  .tw { overflow-x: auto; margin: .75rem 0; }
+  table { border-collapse: collapse; font-size: .8rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: .35rem .6rem .35rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td { white-space: nowrap; } td:nth-child(9) { white-space: normal; min-width: 15rem; }
 </style>
 </head>
 <body>
@@ -114,6 +119,18 @@
     <p class="note">0.00470 smaller box · <a href="https://github.com/JonathanGun/square-packing-upper-bounds/blob/main/n-305-candidate.yaml">exact coordinates</a> · <a href="https://squaremath.org/cases/305.html">current best for 305</a></p>
   </section>
 
+  <h2>Who found what</h2>
+  <p class="note">Every layout is Tomáš Kodaj's, from his public Kaggle notebook. We squeezed each a little further and wrote it in exact coordinates. Total drop is the record we replaced minus our filed side; Kodaj's part is that record minus his public side; ours is the rest. The last columns are the registry's record as of 14 December 2026 and how much lower it is than ours.</p>
+  <div class="tw"><table>
+<tr><th>n</th><th>Replaced</th><th>Ours</th><th>Drop</th><th>Kodaj's part</th><th>Our part</th><th>Our share</th><th>Record now</th><th>Credited to</th><th>Below ours by</th></tr>
+<tr><td>127</td><td>11.8108788</td><td>11.8017539</td><td>9.12e-3</td><td>9.11e-3</td><td>1.17e-5</td><td>0.13%</td><td>11.8007937</td><td>Joost de Winter (T-330, 20 Nov): our layout, 10 of 127 squares moved</td><td>9.6e-4</td></tr>
+<tr><td>204</td><td>14.8043614</td><td>14.8026468</td><td>1.71e-3</td><td>1.71e-3</td><td>6.4e-8</td><td>0.004%</td><td>14.8024360</td><td>Sergio Fernández Rubio, improved by de Winter: a different packing</td><td>2.1e-4</td></tr>
+<tr><td>232</td><td>15.7614096</td><td>15.7595316</td><td>1.88e-3</td><td>1.88e-3</td><td>1.0e-7</td><td>0.006%</td><td>15.7595316</td><td>Kodaj, improved by JoeGun: our packing, rewritten exactly by de Winter</td><td>4.0e-9</td></tr>
+<tr><td>264</td><td>16.7747351</td><td>16.7738076</td><td>9.28e-4</td><td>8.44e-4</td><td>8.39e-5</td><td>9.0%</td><td>16.7702885</td><td>de Winter (11 Dec): a new layout, 92 of 264 squares moved</td><td>3.5e-3</td></tr>
+<tr><td>305</td><td>17.9504665</td><td>17.9457624</td><td>4.70e-3</td><td>4.17e-3</td><td>5.36e-4</td><td>11.4%</td><td>17.9457558</td><td>Kodaj, then JoeGun, then de Winter: our layout, regularized</td><td>6.5e-6</td></tr>
+</table></div>
+  <p class="note">Özden's 264 (16.7721683, 23 Nov) kept our layout, with 6 squares moved, before de Winter's new one. The current sides at 127, 204 and 305 equal, to 12 places, side-only entries on the Kaggle leaderboard of 16 November, which show no packing.</p>
+
   <h2>Where these came from: Kaggle</h2>
   <p>These five layouts came out of <a href="https://www.kaggle.com/competitions/squares-in-squares">Squares in Squares</a>, a Kaggle competition:
     pack n unit squares into the smallest square for every n from 1 to 1000, scored by the total wasted space, the sum of L/√n − 1.
@@ -154,7 +171,7 @@
   <p>Each packing is a YAML file with rational corners, so the check is exact: no rounding, no tolerance.
     The registry's verifier and our own <code>check.py</code> both say valid, and the registry re-verified all five with its own implementations.
     How to run them is in the <a href="https://github.com/JonathanGun/square-packing-upper-bounds#rerun">README</a>.</p>
-  <p class="note">Records move on: all five have since been beaten by later registrations, and the ones at 232 and 264 start from these packings.
+  <p class="note">Records move on: all five have since been beaten by later registrations (see Who found what).
     A certificate here stays true either way, as a proven upper bound. Written with Claude.</p>
 
   <footer><a href="https://github.com/JonathanGun/square-packing-upper-bounds">GitHub</a><a href="https://squaremath.org">squaremath.org</a><a href="https://jonathangun.github.io/">Other projects</a></footer>
