@@ -3,18 +3,18 @@
 How small can a square be if it has to hold 127 unit squares? Or 204, 232, 264, 305? Nobody knows the exact answers.
 The best known packings are collected in the [jlevy/squares](https://github.com/jlevy/squares) registry ([squaremath.org](https://squaremath.org)).
 
-In November 2026 Tomáš Kodaj published packings with a smaller box at these five counts in a public Kaggle notebook. We squeezed
+In November 2026 Tomáš Kodaj published packings with a smaller box at these five counts in a public Kaggle notebook. I squeezed
 each a little further, wrote it in exact rational coordinates that two independent checkers verify, and filed it. The registry
-confirmed all five on 2026-11-16 as T-305 to T-309, crediting Kodaj as finder and us as improver.
+confirmed all five on 2026-11-16 as T-305 to T-309, crediting Kodaj as finder and me as improver.
 
 **Site:** https://jonathangun.github.io/square-packing-upper-bounds/
 
 ## Before and after
 
-Left: the registry's record when we filed (at `31ddae6`). Right: the filed packing, Kodaj's layout after our squeeze. Both are drawn at the same scale, and the box is the side length s(n).
+Left: the registry's record when I filed (at `31ddae6`). Right: the filed packing, Kodaj's layout after my squeeze. Both are drawn at the same scale, and the box is the side length s(n).
 Teal squares are tilted, lilac ones are turned by less than 2°, and indigo ones are axis-aligned.
 
-| n | record we replaced | our packing | side |
+| n | record I replaced | my packing | side |
 |---|---|---|---|
 | **127** | <img src="docs/img/n-127-before.png" width="230"> | <img src="docs/img/n-127-after.png" width="230"> | 11.810878787589<br>→ **11.801753890487**<br>9.1e-3 smaller<br>registered as T-305, replacing T-174<br>[case 127](https://squaremath.org/cases/127.html) |
 | **204** | <img src="docs/img/n-204-before.png" width="230"> | <img src="docs/img/n-204-after.png" width="230"> | 14.804361383652<br>→ **14.802646843107**<br>1.7e-3 smaller<br>registered as T-306, replacing T-268<br>[case 204](https://squaremath.org/cases/204.html) |
@@ -22,23 +22,23 @@ Teal squares are tilted, lilac ones are turned by less than 2°, and indigo ones
 | **264** | <img src="docs/img/n-264-before.png" width="230"> | <img src="docs/img/n-264-after.png" width="230"> | 16.774735132388<br>→ **16.773807598002**<br>9.3e-4 smaller<br>registered as T-308, replacing T-186<br>[case 264](https://squaremath.org/cases/264.html) |
 | **305** | <img src="docs/img/n-305-before.png" width="230"> | <img src="docs/img/n-305-after.png" width="230"> | 17.950466482138<br>→ **17.945762359659**<br>4.7e-3 smaller<br>registered as T-309, replacing T-174<br>[case 305](https://squaremath.org/cases/305.html) |
 
-Every layout is Tomáš Kodaj's. We tightened it with our own fault-line DP (cutting packings along lines no square crosses and
-recombining the pieces) and Evan Daniel's quench. Our share of each drop is small: 1e-5 at 127, under 2e-7 at 204 and 232,
+Every layout is Tomáš Kodaj's. I tightened it with my own fault-line DP (cutting packings along lines no square crosses and
+recombining the pieces) and Evan Daniel's quench. My share of each drop is small: 1e-5 at 127, under 2e-7 at 204 and 232,
 8e-5 at 264, 5e-4 at 305; see *Lineage and credit*.
 
 ## Who found what
 
-Every layout is Tomáš Kodaj's, from his public Kaggle notebook. We squeezed each a little further and wrote it in exact coordinates. Total drop is the record we replaced minus our filed side; Kodaj's part is that record minus his public side; ours is the rest. The last columns are the registry's record as of 14 December 2026 and how much lower it is than ours.
+Every layout is Tomáš Kodaj's, from his public Kaggle notebook. I squeezed each a little further and wrote it in exact coordinates. Total drop is the record I replaced minus my filed side; Kodaj's part is that record minus his public side; mine is the rest. The last columns are the registry's record as of 14 December 2026 and how much lower it is than mine.
 
-| n | Record replaced | Our side | Total drop | Kodaj's part | Our part | Our share | Record now | Credited to | Lower than ours by |
+| n | Record replaced | My side | Total drop | Kodaj's part | My part | My share | Record now | Credited to | Lower than mine by |
 |---|---|---|---|---|---|---|---|---|---|
-| 127 | 11.8108788 | 11.8017539 | 9.12e-3 | 9.11e-3 | 1.17e-5 | 0.13% | 11.8007937 | Joost de Winter (T-330, 20 Nov): our layout, 10 of 127 squares moved | 9.6e-4 |
+| 127 | 11.8108788 | 11.8017539 | 9.12e-3 | 9.11e-3 | 1.17e-5 | 0.13% | 11.8007937 | Joost de Winter (T-330, 20 Nov): my layout, 10 of 127 squares moved | 9.6e-4 |
 | 204 | 14.8043614 | 14.8026468 | 1.71e-3 | 1.71e-3 | 6.4e-8 | 0.004% | 14.8024360 | Sergio Fernández Rubio, improved by de Winter: a different packing | 2.1e-4 |
-| 232 | 15.7614096 | 15.7595316 | 1.88e-3 | 1.88e-3 | 1.0e-7 | 0.006% | 15.7595316 | Kodaj, improved by JoeGun: our packing, rewritten exactly by de Winter | 4.0e-9 |
+| 232 | 15.7614096 | 15.7595316 | 1.88e-3 | 1.88e-3 | 1.0e-7 | 0.006% | 15.7595316 | Kodaj, improved by JoeGun: my packing, rewritten exactly by de Winter | 4.0e-9 |
 | 264 | 16.7747351 | 16.7738076 | 9.28e-4 | 8.44e-4 | 8.39e-5 | 9.0% | 16.7702885 | de Winter (11 Dec): a new layout, 92 of 264 squares moved | 3.5e-3 |
-| 305 | 17.9504665 | 17.9457624 | 4.70e-3 | 4.17e-3 | 5.36e-4 | 11.4% | 17.9457558 | Kodaj, then JoeGun, then de Winter: our layout, regularized | 6.5e-6 |
+| 305 | 17.9504665 | 17.9457624 | 4.70e-3 | 4.17e-3 | 5.36e-4 | 11.4% | 17.9457558 | Kodaj, then JoeGun, then de Winter: my layout, regularized | 6.5e-6 |
 
-Özden's 264 (16.7721683, 23 Nov) kept our layout, with 6 squares moved, before de Winter's new one. The current sides at 127, 204 and 305 equal, to 12 places, side-only entries on the Kaggle leaderboard of 16 November, which show no packing. The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
+Özden's 264 (16.7721683, 23 Nov) kept my layout, with 6 squares moved, before de Winter's new one. The current sides at 127, 204 and 305 equal, to 12 places, side-only entries on the Kaggle leaderboard of 16 November, which show no packing. The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
 
 # Details of the filing
 
@@ -46,7 +46,7 @@ The rest is the registration request as filed, with its checks.
 
 ## **Claim**
 
-| n | side (exact, rounded up at 12 places) | jlevy/squares record at `31ddae6` | lower by | Kodaj's public side | our part |
+| n | side (exact, rounded up at 12 places) | jlevy/squares record at `31ddae6` | lower by | Kodaj's public side | my part |
 |---|---|---|---|---|---|
 | 127 | 11.801753890487 | 11.8108787875891799 | 9.1249e-3 | 11.801765635430 | 1.174e-5 |
 | 204 | 14.802646843107 | 14.8043613836518588 | 1.7145e-3 | 14.802646907234 | 6.41e-8 |
@@ -54,7 +54,7 @@ The rest is the registration request as filed, with its checks.
 | 264 | 16.773807598002 | 16.7747351323878329 | 9.275e-4 | 16.773891500852 | 8.390e-5 |
 | 305 | 17.945762359659 | 17.9504664821377123 | 4.7041e-3 | 17.946298110350 | 5.358e-4 |
 
-"Our part" is Kodaj's side minus ours. The rest of each gain is his.
+"My part" is Kodaj's side minus mine. The rest of each gain is his.
 
 ## **Files**
 
@@ -64,7 +64,7 @@ The rest is the registration request as filed, with its checks.
 | `n-NNN-decimal-pose.yaml` | the f64 pose (centre and turn in radians) that the witness was made from |
 | `make-pose.py` | writes a pose file from rows of centre x, centre y and turn in radians |
 | `packing-witness-verify.txt` | output of `packing-witness verify` from jlevy/squares `main` at `31ddae6` |
-| `check.py` | our own exact checker, written apart from the registry's code |
+| `check.py` | my own exact checker, written apart from the registry's code |
 | `draw.py` | draws the before and after pictures in `docs/img/` |
 | `check-output.txt` | its output |
 | `local-minimum/` | input, log and output of the local minimum check for each count |
@@ -90,17 +90,17 @@ cp n-127-candidate.yaml <squares>/packing/witnesses/known-best/zz-cand.yaml
 cd <squares>/packing
 uv run --frozen --no-dev --with sympy --with mpmath packing-witness verify witnesses/known-best/zz-cand.yaml
 
-# our checker, from this repository (needs pyyaml)
+# my checker, from this repository (needs pyyaml)
 python3 check.py n-*-candidate.yaml
 ```
 
-We ran `packing-witness` from a sparse checkout of `31ddae6`. It held `packing/src`, the project files, the witness schema, and one file under each folder that the tool's layout check looks for.
+I ran `packing-witness` from a sparse checkout of `31ddae6`. It held `packing/src`, the project files, the witness schema, and one file under each folder that the tool's layout check looks for.
 `PACKING_PROJECT_ROOT` pointed at it, and the witness files stayed in this folder.
 The tool's code was not changed.
 
 ## **How the exact coordinates were made**
 
-- Our search keeps each packing as f64 centres and turns.
+- My search keeps each packing as f64 centres and turns.
 - Before export, every centre is pushed away from the centroid by a factor of at least 1 + 1e-12. This keeps touching squares apart as doubles.
 - `n-NNN-decimal-pose.yaml` is that pose, written with the shortest decimal that reads back as the same double.
 - `packing-witness promote --strategy robust-rational --max-side-increase 1e-11` (jlevy/squares at `31ddae6`) turned it into rational corners. It reports `center_dilation: '1'` and 36 rational digits for all five.
@@ -119,7 +119,7 @@ The promotion used the registry's own tool. Therefore `packing-witness verify` d
 
 ## **Local minimum check**
 
-We ran `exactsolve.py` from [evand/square-packing](https://github.com/evand/square-packing) (MIT, at `6067db5`) on all five packings. It gave a result for four of them.
+I ran `exactsolve.py` from [evand/square-packing](https://github.com/evand/square-packing) (MIT, at `6067db5`) on all five packings. It gave a result for four of them.
 
 | n | KKT point | local minimum | rigid | flat motions | least contact force | side at the exact point |
 |---|---|---|---|---|---|---|
@@ -148,9 +148,9 @@ Limits of this check:
 
 - It is a numerical check at 80 digits. It is not a proof.
 - The result is about the exact touching point in `local-minimum/n-NNN-input.exact.txt`. The witnesses above are loosened copies of that point. Their sides are larger by 1.9e-11 to 4.0e-9.
-- The tool wrote its own rational certificate for each exact point (`n-NNN-input.cert`, its exact check says `VALID`). We do not claim those lower sides here.
+- The tool wrote its own rational certificate for each exact point (`n-NNN-input.cert`, its exact check says `VALID`). I do not claim those lower sides here.
 - At n = 232 the tool moved 22 loose squares into the contact system. The least gap between pairs that do not touch is 1.5e-12 there.
-- One tool by one author made this check. We did not run the `local_rigidity` code of jlevy/squares.
+- One tool by one author made this check. I did not run the `local_rigidity` code of jlevy/squares.
 
 To rerun, from a checkout of evand/square-packing at `6067db5`:
 
@@ -164,8 +164,8 @@ PYTHONPATH=search/exact:search/packer uv run --python 3.13 \
 
 ## **Lineage and credit**
 
-- **Tomáš Kodaj** published all five parent packings in his Kaggle notebook [Squares in Squares | [22.1636]](https://www.kaggle.com/code/tomkodaj/squares-in-squares-22-1636). Its last run was 2026-11-13 09:48 UTC. We downloaded it at 10:17 UTC that day. We did not trace what his packings build on.
-- **Our steps** on top of his packings:
+- **Tomáš Kodaj** published all five parent packings in his Kaggle notebook [Squares in Squares | [22.1636]](https://www.kaggle.com/code/tomkodaj/squares-in-squares-22-1636). Its last run was 2026-11-13 09:48 UTC. I downloaded it at 10:17 UTC that day. I did not trace what his packings build on.
+- **My steps** on top of his packings:
 
 | n | step | when (UTC) | side after |
 |---|---|---|---|
@@ -176,10 +176,10 @@ PYTHONPATH=search/exact:search/packer uv run --python 3.13 \
 | 305 | quench, two runs | 2026-11-13 13:41 | 17.94578855 |
 | 305 | fault-line DP | 2026-11-13 23:40 | 17.94576236 |
 
-- **Fault-line DP** is our own method. It cuts pieces out of other packings along lines that no square crosses. A dynamic programme then joins the pieces into a packing of the wanted count. The donor packings are our own and public Kaggle ones. We did not record which donors the winning pieces came from.
+- **Fault-line DP** is my own method. It cuts pieces out of other packings along lines that no square crosses. A dynamic programme then joins the pieces into a packing of the wanted count. The donor packings are my own and public Kaggle ones. I did not record which donors the winning pieces came from.
 - **The quench** is Evan Daniel's code from [evand/square-packing](https://github.com/evand/square-packing) (MIT, at `6067db5`). His notice is in `LICENSE-evand-square-packing.txt`.
 
-Suggested credit: Tomáš Kodaj as finder at all five counts, improved by JoeGun. At 204 and 232 our part is below 2e-7, so credit to Kodaj alone is fair there.
+Suggested credit: Tomáš Kodaj as finder at all five counts, improved by JoeGun. At 204 and 232 my part is below 2e-7, so credit to Kodaj alone is fair there.
 
 ## **Not done**
 
@@ -191,7 +191,7 @@ Suggested credit: Tomáš Kodaj as finder at all five counts, improved by JoeGun
 
 ## **Other public values**
 
-The Kaggle per-puzzle leaderboard (read 2026-11-16 04:38 UTC) lists side-only entries below ours at all five counts. They state no packing, so we could not check them.
+The Kaggle per-puzzle leaderboard (read 2026-11-16 04:38 UTC) lists side-only entries below mine at all five counts. They state no packing, so I could not check them.
 
 | n | leaderboard side | team |
 |---|---|---|
@@ -201,7 +201,7 @@ The Kaggle per-puzzle leaderboard (read 2026-11-16 04:38 UTC) lists side-only en
 | 264 | 16.770127228405 | Shadoks |
 | 305 | 17.945755838742 | Shadoks |
 
-Kodaj's notebook also holds n = 270 at 16.927469594094, below the record's 16.928148603343. We did not improve it, so it is not claimed here.
+Kodaj's notebook also holds n = 270 at 16.927469594094, below the record's 16.928148603343. I did not improve it, so it is not claimed here.
 
 ## **AI assistance**
 
