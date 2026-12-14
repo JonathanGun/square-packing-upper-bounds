@@ -9,7 +9,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://jonathangun.github.io/square-packing-upper-bounds/">
 <meta property="og:title" content="Squares in a square: five tighter packings of 127 to 305 unit squares">
-<meta property="og:description" content="How small a square holds 127, 204, 232, 264 or 305 unit squares? Five packings that beat the jlevy/squares registry, each with exact rational coordinates, registered as T-305 to T-309.">
+<meta property="og:description" content="How small a square holds 127, 204, 232, 264 or 305 unit squares? Tomáš Kodaj's Kaggle packings, tightened and certified, that replaced five jlevy/squares records, each with exact rational coordinates, registered as T-305 to T-309.">
 <meta property="og:image" content="https://jonathangun.github.io/square-packing-upper-bounds/img/n-127-after.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#151515">
@@ -17,7 +17,7 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Squares in a square: five tighter packings of 127 to 305 unit squares</title>
-<meta name="description" content="How small a square holds 127, 204, 232, 264 or 305 unit squares? Five packings that beat the jlevy/squares registry, each with exact rational coordinates, registered as T-305 to T-309.">
+<meta name="description" content="How small a square holds 127, 204, 232, 264 or 305 unit squares? Tomáš Kodaj's Kaggle packings, tightened and certified, that replaced five jlevy/squares records, each with exact rational coordinates, registered as T-305 to T-309.">
 <style>
   :root { --fg: #1b1b1b; --muted: #6b6b6b; --line: #e6e6e6; --bg: #fdfdfc; }
   @media (prefers-color-scheme: dark) { :root { --fg: #e8e8e6; --muted: #9a9a97; --line: #2c2c2b; --bg: #151515; } }
@@ -63,15 +63,15 @@
   <h1>Squares in a square</h1>
   <p class="lede">How small can a square be if it must hold 127 squares of side 1? Or 204, 232, 264, 305? Nobody knows the exact answer,
     so the best known packings are collected in the <a href="https://squaremath.org">jlevy/squares registry</a>.
-    In November 2026 we found tighter packings at these five counts, with exact coordinates anyone can check.</p>
+    In November 2026 Tomáš Kodaj published tighter packings at these five counts in a Kaggle notebook. We squeezed them a little further, turned them into exact coordinates anyone can check, and filed them with the registry.</p>
   <div class="stats">
-    <div><b>5</b><span>records beaten</span></div>
+    <div><b>5</b><span>records replaced</span></div>
     <div><b>0.009</b><span>largest drop in side (n = 127)</span></div>
     <div><b>T-305–309</b><span>registered 2026-11-16</span></div>
   </div>
 
   <h2>Before and after</h2>
-  <p>Left: the record when we filed. Right: our packing, drawn at the same scale. The number is the side of the box.</p>
+  <p>Left: the record when we filed. Right: the filed packing, Kodaj's layout after our final squeeze, drawn at the same scale. The number is the side of the box. Most of each drop is Kodaj's; our share is 1e-5 at 127, under 2e-7 at 204 and 232, 8e-5 at 264 and 5e-4 at 305.</p>
   <p class="key"><i style="background:#4fd6b6;margin-left:0"></i>tilted<i style="background:#6c56a8"></i>turned under 2°<i style="background:#3d4b8c"></i>axis-aligned</p>
   <section class="case">
     <h3>127 squares</h3>
@@ -115,7 +115,7 @@
   </section>
 
   <h2>Where these came from: Kaggle</h2>
-  <p>These five packings came out of <a href="https://www.kaggle.com/competitions/squares-in-squares">Squares in Squares</a>, a Kaggle competition:
+  <p>These five layouts came out of <a href="https://www.kaggle.com/competitions/squares-in-squares">Squares in Squares</a>, a Kaggle competition:
     pack n unit squares into the smallest square for every n from 1 to 1000, scored by the total wasted space, the sum of L/√n − 1.
     Over 3,000 teams entered. Our best score is 22.0829 (3 December 2026); the competition runs until July 2027.</p>
   <div class="gallery">
@@ -145,7 +145,7 @@
 
   <h2>How</h2>
   <ul>
-    <li>Every packing starts from a public Kaggle packing by Tomáš Kodaj. Most of each gain is his.</li>
+    <li>Every layout is Tomáš Kodaj's, from his public Kaggle notebook <a href="https://www.kaggle.com/code/tomkodaj/squares-in-squares-22-1636">Squares in Squares | [22.1636]</a>. He is credited as finder, we as improver.</li>
     <li><b>Fault-line DP</b>, our own method: cut packings along lines that no square crosses, then recombine the pieces into a packing of the wanted count.</li>
     <li><b>Quench</b>: Evan Daniel's <a href="https://github.com/evand/square-packing">square-packing</a> code shakes and squeezes a packing until it jams.</li>
   </ul>

@@ -3,14 +3,15 @@
 How small can a square be if it has to hold 127 unit squares? Or 204, 232, 264, 305? Nobody knows the exact answers.
 The best known packings are collected in the [jlevy/squares](https://github.com/jlevy/squares) registry ([squaremath.org](https://squaremath.org)).
 
-In November 2026 we found packings with a smaller box at these five counts. Each comes with exact rational coordinates
-that two independent checkers verify, and the registry confirmed and registered all five on 2026-11-16 as T-305 to T-309.
+In November 2026 Tomáš Kodaj published packings with a smaller box at these five counts in a public Kaggle notebook. We squeezed
+each a little further, wrote it in exact rational coordinates that two independent checkers verify, and filed it. The registry
+confirmed all five on 2026-11-16 as T-305 to T-309, crediting Kodaj as finder and us as improver.
 
 **Site:** https://jonathangun.github.io/square-packing-upper-bounds/
 
 ## Before and after
 
-Left: the registry's record when we filed (at `31ddae6`). Right: our packing. Both are drawn at the same scale, and the box is the side length s(n).
+Left: the registry's record when we filed (at `31ddae6`). Right: the filed packing, Kodaj's layout after our squeeze. Both are drawn at the same scale, and the box is the side length s(n).
 Teal squares are tilted, lilac ones are turned by less than 2°, and indigo ones are axis-aligned.
 
 | n | record we replaced | our packing | side |
@@ -21,8 +22,9 @@ Teal squares are tilted, lilac ones are turned by less than 2°, and indigo ones
 | **264** | <img src="docs/img/n-264-before.png" width="230"> | <img src="docs/img/n-264-after.png" width="230"> | 16.774735132388<br>→ **16.773807598002**<br>9.3e-4 smaller<br>registered as T-308, replacing T-186<br>[case 264](https://squaremath.org/cases/264.html) |
 | **305** | <img src="docs/img/n-305-before.png" width="230"> | <img src="docs/img/n-305-after.png" width="230"> | 17.950466482138<br>→ **17.945762359659**<br>4.7e-3 smaller<br>registered as T-309, replacing T-174<br>[case 305](https://squaremath.org/cases/305.html) |
 
-Every packing starts from a public Kaggle packing by Tomáš Kodaj. We tightened it with our own fault-line DP (cutting packings along lines
-no square crosses and recombining the pieces) and Evan Daniel's quench. Most of each gain is Kodaj's; see *Lineage and credit*.
+Every layout is Tomáš Kodaj's. We tightened it with our own fault-line DP (cutting packings along lines no square crosses and
+recombining the pieces) and Evan Daniel's quench. Our share of each drop is small: 1e-5 at 127, under 2e-7 at 204 and 232,
+8e-5 at 264, 5e-4 at 305; see *Lineage and credit*.
 
 **Since then.** Records move on. All five have since been beaten by later registrations; the ones at 232 and 264 credit these packings as their starting point.
 The case pages linked above show the current best. A certificate here stays true either way: it is a proven upper bound.
